@@ -104,11 +104,10 @@ Step 2:   ──Discard──   [50   60   70]     ──> L = mid + 1
 ## 🏛️ Senior & Staff Engineer Deep-Dive (5+ YoE)
 For Senior L5+, Technical Architects, and Staff candidates:
 * **[Read the Senior Engineering Deep-Dive (SENIOR_DEEP_DIVE.md)](file:///E:/RSS%20Project%202026/DSA/lib/theory/SENIOR_DEEP_DIVE.md)**:
-  * **Dart VM Mechanics**: Generational GC (Young Scavenger vs Old Space), Pointer Compression, Inline Caching.
-  * **Engine Pipeline**: 8-phase frame execution from Vsync to Rasterization, Impeller vs Skia shader jank.
-  * **Boundary Mechanics**: `relayoutBoundary` (4 conditions) vs `isRepaintBoundary`.
-  * **Concurrency & IPC**: Persistent Worker Isolates, `TransferableTypedData` zero-copy, Dart FFI vs MethodChannel.
-  * **Hardware Locality**: CPU L1/L2 cache lines, Boxed `List<int>` vs `Int32List`/`Uint8List`, Compact `LinkedHashMap`.
+  * **Dart VM Mechanics**: Weak Generational GC (Young Scavenger with Cheney's copying vs Old Space), Pointer Compression, Inline Caching.
+  * **Hardware Locality**: CPU 64-byte L1/L2 cache lines, Boxed `List<int>` vs Unboxed `TypedData` (`Int32List`/`Uint8List`), Compact `LinkedHashMap` open-addressing memory layout.
+  * **Concurrency & IPC**: Persistent Worker Isolates, Zero-Copy buffer transfer via `TransferableTypedData`, Dart FFI vs System Process IPC.
+  * **Bitwise & Asymptotics**: Bitwise DSA tricks, branch prediction, and asymptotic scaling thresholds ($10^7$ ops/sec).
 
 ---
 
@@ -122,22 +121,13 @@ For Senior L5+, Technical Architects, and Staff candidates:
   * [05_sorting.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/algorithms/05_sorting.dart) — QuickSort, MergeSort & Native TimSort.
 * **Data Structures**:
   * [01_list.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/data_structures/01_list.dart) — Dynamic Array memory & amortized append.
-  * [02_hash_map.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/data_structures/02_hash_map.dart) — Hash table collisions & bucket layout.
+  * [02_hash_map.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/data_structures/02_hash_map.dart) — Hash table collisions & compact bucket layout.
 * **Fundamentals & Language**:
   * [01_dart_data_types.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/01_dart_data_types.dart) — Records, null safety & division operators.
   * [02_dart_oop_and_mixins.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/02_dart_oop_and_mixins.dart) — `extends` vs `implements` vs `with`, factory constructors & singletons.
   * [03_dart_event_loop_and_async.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/03_dart_event_loop_and_async.dart) — Microtask vs Event Queue priority, `sync*` vs `async*`.
   * [04_dart_error_handling.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/04_dart_error_handling.dart) — `Exception` vs `Error`, try/on/catch/rethrow/finally & Result pattern.
   * [05_dsa_roadmap.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/05_dsa_roadmap.dart) — Master preparation blueprint & Big-O constraints table.
-  * [06_flutter_stateless_notifier_demo.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/06_flutter_stateless_notifier_demo.dart) — Rebuild optimization with ValueNotifier.
-* **[Flutter Architecture & Fundamentals (7 Pillars)](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/README.md)**:
-  * [01_three_trees_architecture.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/01_three_trees_architecture.dart) — Widget, Element, and RenderObject lifecycle & reuse.
-  * [02_stateful_widget_lifecycle.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/02_stateful_widget_lifecycle.dart) — Complete lifecycle from `initState` to `dispose`.
-  * [03_layout_and_constraints.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/03_layout_and_constraints.dart) — Layout rules & unbounded height/overflow error fixes.
-  * [04_keys_and_state_preservation.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/04_keys_and_state_preservation.dart) — ValueKey, UniqueKey, and GlobalKey state matching.
-  * [05_inherited_widget_and_context.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/05_inherited_widget_and_context.dart) — How `BuildContext` and `of(context)` propagate state.
-  * [06_async_ui_builders.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/06_async_ui_builders.dart) — FutureBuilder, StreamBuilder, and connection states.
-  * [07_performance_and_isolates.dart](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/07_performance_and_isolates.dart) — 60/120 FPS optimization with `const`, `RepaintBoundary`, and `compute()`.
 
 ---
 

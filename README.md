@@ -11,7 +11,7 @@ lib/
 ├── theory/       # Conceptual blueprints, algorithm modules, data structures & Dart types
 ├── practice/     # Unified DSA practice problems categorized into 8 topic folders
 ├── interviews/   # Real-world interview problems (Simulation, Reactive Streams, Hashing)
-└── main.dart     # Flutter app entry point
+└── main.dart     # Pure Dart CLI entry point & DSA suite runner
 ```
 
 ---
@@ -20,11 +20,10 @@ lib/
 
 ### 1. [theory](file:///E:/RSS%20Project%202026/DSA/lib/theory/README.md)
 Contains core theoretical guides, complexity maps, and language deep dives:
-- **[Senior & Staff Engineer Deep-Dive](file:///E:/RSS%20Project%202026/DSA/lib/theory/SENIOR_DEEP_DIVE.md)**: Generational GC (Young/Old space), Impeller AOT vs Skia shader compilation, 8-phase rendering pipeline, `relayoutBoundary` triggers, Persistent Worker Isolates, `TransferableTypedData` zero-copy, and Dart FFI.
+- **[Senior & Staff Engineer Deep-Dive](file:///E:/RSS%20Project%202026/DSA/lib/theory/SENIOR_DEEP_DIVE.md)**: Dart VM Generational GC (Young Scavenger vs Old Space), 32-bit pointer compression, 64-byte L1 CPU cache lines, Boxed `List<int>` vs Unboxed `TypedData` (`Int32List`/`Uint8List`), Compact `LinkedHashMap` open-addressing table, Persistent Worker Isolates with `TransferableTypedData` zero-copy, and Dart FFI.
 - **Algorithms & Patterns**: Hashing, Sliding Window, Two Pointers, Binary Search, Sorting.
-- **Data Structures**: Dart `HashMap` and `List` (Dynamic Array) memory mechanics.
-- **Flutter Fundamentals & Architecture (7 Pillars)**: [Three Trees Architecture](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/01_three_trees_architecture.dart), [Stateful Lifecycle](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/02_stateful_widget_lifecycle.dart), [Layout & Constraints](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/03_layout_and_constraints.dart), [Keys](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/04_keys_and_state_preservation.dart), [InheritedWidget](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/05_inherited_widget_and_context.dart), [Async UI Builders](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/06_async_ui_builders.dart), and [Performance Optimization](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/07_performance_and_isolates.dart).
-- **Fundamentals & Dart Language**: [Data types & Records](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/01_dart_data_types.dart), [OOP & Mixins](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/02_dart_oop_and_mixins.dart), [Event Loop & Async](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/03_dart_event_loop_and_async.dart), [Error Handling & Exceptions](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/04_dart_error_handling.dart), [DSA preparation roadmap](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/05_dsa_roadmap.dart), and [Flutter UI rebuild demo](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/06_flutter_stateless_notifier_demo.dart).
+- **Data Structures**: Dynamic Array (`List`) memory reallocation & Compact `HashMap` bucket mechanics.
+- **Fundamentals & Dart Language**: [Data types & Records](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/01_dart_data_types.dart), [OOP & Mixins](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/02_dart_oop_and_mixins.dart), [Event Loop & Async Architecture](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/03_dart_event_loop_and_async.dart), [Error Handling & Exceptions](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/04_dart_error_handling.dart), and [DSA Preparation Roadmap & Big-O Table](file:///E:/RSS%20Project%202026/DSA/lib/theory/fundamentals/05_dsa_roadmap.dart).
 
 ### 2. [practice](file:///E:/RSS%20Project%202026/DSA/lib/practice/README.md)
 Unified DSA practice problems (42 solved problems) categorized by pattern:

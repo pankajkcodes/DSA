@@ -14,7 +14,7 @@
   | Quick Sort    | O(n log n)  | O(n log n)  | O(n²)       | O(log n)| No      | Fastest in-place average   |
 
   🎯 INDUSTRIAL TRUTH:
-  In production Flutter / Dart apps, never write custom bubble/selection sort.
+  In production Dart applications, never write custom bubble/selection sort.
   Use Dart's built-in `list.sort()`, which uses an optimized Dual-Pivot Quicksort
   or TimSort hybrid under the hood.
 */
