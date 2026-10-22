@@ -101,6 +101,17 @@ Step 2:   ──Discard──   [50   60   70]     ──> L = mid + 1
 
 ---
 
+## 🏛️ Senior & Staff Engineer Deep-Dive (5+ YoE)
+For Senior L5+, Technical Architects, and Staff candidates:
+* **[Read the Senior Engineering Deep-Dive (SENIOR_DEEP_DIVE.md)](file:///E:/RSS%20Project%202026/DSA/lib/theory/SENIOR_DEEP_DIVE.md)**:
+  * **Dart VM Mechanics**: Generational GC (Young Scavenger vs Old Space), Pointer Compression, Inline Caching.
+  * **Engine Pipeline**: 8-phase frame execution from Vsync to Rasterization, Impeller vs Skia shader jank.
+  * **Boundary Mechanics**: `relayoutBoundary` (4 conditions) vs `isRepaintBoundary`.
+  * **Concurrency & IPC**: Persistent Worker Isolates, `TransferableTypedData` zero-copy, Dart FFI vs MethodChannel.
+  * **Hardware Locality**: CPU L1/L2 cache lines, Boxed `List<int>` vs `Int32List`/`Uint8List`, Compact `LinkedHashMap`.
+
+---
+
 ## 🗂️ Module Directory Links
 
 * **Algorithms & Patterns**:

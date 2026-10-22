@@ -20,6 +20,7 @@ lib/
 
 ### 1. [theory](file:///E:/RSS%20Project%202026/DSA/lib/theory/README.md)
 Contains core theoretical guides, complexity maps, and language deep dives:
+- **[Senior & Staff Engineer Deep-Dive](file:///E:/RSS%20Project%202026/DSA/lib/theory/SENIOR_DEEP_DIVE.md)**: Generational GC (Young/Old space), Impeller AOT vs Skia shader compilation, 8-phase rendering pipeline, `relayoutBoundary` triggers, Persistent Worker Isolates, `TransferableTypedData` zero-copy, and Dart FFI.
 - **Algorithms & Patterns**: Hashing, Sliding Window, Two Pointers, Binary Search, Sorting.
 - **Data Structures**: Dart `HashMap` and `List` (Dynamic Array) memory mechanics.
 - **Flutter Fundamentals & Architecture (7 Pillars)**: [Three Trees Architecture](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/01_three_trees_architecture.dart), [Stateful Lifecycle](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/02_stateful_widget_lifecycle.dart), [Layout & Constraints](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/03_layout_and_constraints.dart), [Keys](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/04_keys_and_state_preservation.dart), [InheritedWidget](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/05_inherited_widget_and_context.dart), [Async UI Builders](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/06_async_ui_builders.dart), and [Performance Optimization](file:///E:/RSS%20Project%202026/DSA/lib/theory/flutter/07_performance_and_isolates.dart).
