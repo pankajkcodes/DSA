@@ -1,18 +1,68 @@
 /*
-   Capacity to Ship Packages within D Days: https://takeuforward.org/arrays/capacity-to-ship-packages-within-d-days
+  Problem: Capacity To Ship Packages Within D Days (LeetCode 1011)
+  Pattern: Binary Search on Answer Space
+  Brute Force: O(n * sum(weights)) time, O(1) space (try every capacity from max(weights) to sum(weights))
+  Optimal:     O(n * log(sum(weights))) time, O(1) space (binary search on capacity)
+  Key Trick:   Answer lies in [max(weights), sum(weights)]. If capacity `mid` ships in <= d days, try smaller.
+*/
 
-   Problem Statement:
-   You are the owner of a Shipment company. You use conveyor belts to ship packages from one port to another.
-   The packages must be shipped within 'd' days. The weights of the packages are given in an array 'of weights'.
+int _daysNeeded(List<int> weights, int capacity) {
+  int days = 1;
+  int currentLoad = 0;
 
-   The packages are loaded on the conveyor belts every day in the same order as they appear in the array.
-   The loaded weights must not exceed the maximum weight capacity of the ship. Find out the least-weight capacity
-   so that you can ship all the packages within 'd' days .
+  for (final w in weights) {
+    if (currentLoad + w > capacity) {
+      days++;
+      currentLoad = w;
+    } else {
+      currentLoad += w;
+    }
+  }
+  return days;
+}
 
-   Input: N = 5, weights = [5, 4, 5, 2, 3, 4, 5, 6], d = 5. Output: 9
-   Explanation: The minimum ship capacity needed to ship all packages within 5 days is 9.
+/// Brute Force: Linearly test capacities from maxWeight up to totalWeight.
+int shipWithinDaysBrute(List<int> weights, int d) {
+  int maxWeight = 0;
+  int totalWeight = 0;
+  for (final w in weights) {
+    if (w > maxWeight) maxWeight = w;
+    totalWeight += w;
+  }
 
-   Input: N = 3, weights = [1, 2, 3, 4, 5], d = 2. Output: 9
-   Explanation: With a capacity of 9, the packages can be shipped in 2 days as [1,2,3,4] and [5].
+  for (int cap = maxWeight; cap <= totalWeight; cap++) {
+    if (_daysNeeded(weights, cap) <= d) return cap;
+  }
+  return totalWeight;
+}
 
- */
+/// Optimal: Binary search on the monotonic capacity range [maxWeight, totalWeight].
+int shipWithinDaysOptimal(List<int> weights, int d) {
+  int low = 0;
+  int high = 0;
+  for (final w in weights) {
+    if (w > low) low = w;
+    high += w;
+  }
+
+  int ans = high;
+  while (low <= high) {
+    final int mid = low + (high - low) ~/ 2;
+    if (_daysNeeded(weights, mid) <= d) {
+      ans = mid;
+      high = mid - 1;
+    } else {
+      low = mid + 1;
+    }
+  }
+  return ans;
+}
+
+void main() {
+  final weights1 = [5, 4, 5, 2, 3, 4, 5, 6];
+  final weights2 = [1, 2, 3, 4, 5];
+
+  print('Brute   (d=5): ${shipWithinDaysBrute(weights1, 5)}');
+  print('Optimal (d=5): ${shipWithinDaysOptimal(weights1, 5)}');
+  print('Optimal (d=2): ${shipWithinDaysOptimal(weights2, 2)}');
+}

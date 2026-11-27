@@ -42,7 +42,7 @@ The Dart runtime memory manager operates on the **Weak Generational Hypothesis**
 
 ### Young Space (The Scavenger)
 - **Semi-Space Design**: Young Space memory is split into two contiguous semi-spaces: *From-space* and *To-space*.
-- **Bump-Pointer Allocation**: Allocating an object requires no search through free-lists. The VM simply advances an allocation pointer in *From-space* ($O(1)$ CPU pointer addition).
+- **Bump-Pointer Allocation**: Allocating an object requires no search through free-lists. The VM simply advances an allocation pointer in *From-space* (`O(1)` CPU pointer addition).
 - **Cheney's Copying Algorithm**:
   1. When *From-space* reaches capacity, execution pauses briefly for a scavenger cycle.
   2. The GC identifies live root references on the execution stack and CPU registers.
@@ -64,8 +64,8 @@ The Dart runtime memory manager operates on the **Weak Generational Hypothesis**
 
 On 64-bit architectures, raw 64-bit pointers consume 8 bytes each, saturating CPU caches with address padding. The Dart VM uses **Pointer Compression**:
 
-- **Mechanism**: The high 32 bits of the isolate heap's 64-bit address space are stored in a dedicated CPU base register ($r_{\text{base}}$).
-- **In-Memory Representation**: Object references are stored as **32-bit offsets** relative to $r_{\text{base}}$.
+- **Mechanism**: The high 32 bits of the isolate heap's 64-bit address space are stored in a dedicated CPU base register (`r_base`).
+- **In-Memory Representation**: Object references are stored as **32-bit offsets** relative to `r_base`.
 - **Benefits**:
   - Halves the memory footprint of reference arrays (`List<dynamic>`).
   - Increases CPU L1 and L2 cache hit rates by ~40%.
@@ -276,13 +276,13 @@ Modern CPUs use deep instruction pipelines (15–20 stages). When an `if-else` b
 - **Branchless Logic**: Prefer arithmetic/bitwise formulations over conditionals inside tight inner loops.
 - **Sorted Data Advantage**: Sorting data before processing can make branch predictors near 100% accurate (classic *Branch Predictor Effect* on `if (arr[i] > 128)`).
 
-### Asymptotic Constraints Matrix for Dart ($10^7$ ops/sec threshold)
-| Input Size ($N$) | Maximum Allowable Complexity | Target Algorithm Pattern |
+### Asymptotic Constraints Matrix for Dart (`10^7` ops/sec threshold)
+| Input Size (`N`) | Maximum Allowable Complexity | Target Algorithm Pattern |
 | :---: | :---: | :--- |
-| $N \le 10$ | $O(N!)$ or $O(2^N)$ | Backtracking, Permutations |
-| $N \le 20$ | $O(2^N)$ | Bitmask DP, Subsets |
-| $N \le 500$ | $O(N^3)$ | Floyd-Warshall, Matrix Multiplication |
-| $N \le 5,000$ | $O(N^2)$ | Dynamic Programming, Nested Loops |
-| $N \le 10^5$ | $O(N \log N)$ | MergeSort, Binary Search, Two Pointers |
-| $N \le 10^7$ | $O(N)$ | Hash Map, Sliding Window, Monotonic Stack |
-| $N > 10^7$ | $O(\log N)$ or $O(1)$ | Binary Search on Answer, Bitwise Math |
+| `N <= 10` | `O(N!)` or `O(2^N)` | Backtracking, Permutations |
+| `N <= 20` | `O(2^N)` | Bitmask DP, Subsets |
+| `N <= 500` | `O(N³)` | Floyd-Warshall, Matrix Multiplication |
+| `N <= 5,000` | `O(N²)` | Dynamic Programming, Nested Loops |
+| `N <= 10^5` | `O(N log N)` | MergeSort, Binary Search, Two Pointers |
+| `N <= 10^7` | `O(N)` | Hash Map, Sliding Window, Monotonic Stack |
+| `N > 10^7` | `O(log N)` or `O(1)` | Binary Search on Answer, Bitwise Math |

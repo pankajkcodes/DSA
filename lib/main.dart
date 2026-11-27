@@ -13,25 +13,22 @@ void main(List<String> args) {
   print('''
   Categories Available:
   • 📚 Theory:
-      - lib/theory/algorithms/ (Hashing, Sliding Window, Two Pointer, BS, Sorting)
+      - lib/theory/algorithms/ (Hashing, Sliding Window, Two Pointer, BS, Sorting, Monotonic Stack)
       - lib/theory/data_structures/ (Dynamic Array, Compact HashMap)
       - lib/theory/fundamentals/ (Types, OOP, Event Loop, Errors, Roadmap)
       - lib/theory/SENIOR_DEEP_DIVE.md (Dart VM internals, GC, Memory, IPC)
 
-  • 💻 Practice Problems (42 Solved DSA Problems):
-      - lib/practice/arrays/         (q1-q6)
-      - lib/practice/binary_search/  (q1-q10)
-      - lib/practice/hashing/        (q1-q13)
+  • 💻 Practice Problems:
+      - lib/practice/arrays/         (q1, q2, q4-q7)
+      - lib/practice/binary_search/  (q1-q3, q5-q8)
+      - lib/practice/hashing/        (q1, q2, q5-q14)
       - lib/practice/math/           (q1-q6)
-      - lib/practice/sliding_window/ (q1-q3)
+      - lib/practice/sliding_window/ (q1)
       - lib/practice/stack/          (q1-q2)
       - lib/practice/strings/        (q1)
       - lib/practice/two_pointers/   (q1)
-
-  • 💼 Interview Machine-Coding:
-      - lib/interviews/simulation/   (Traffic Light Controller)
-      - lib/interviews/streams/      (Reactive Stream Even/Odd)
-      - lib/interviews/hashing/      (Frequency Counter)
+      - lib/practice/simulation/     (q1 - Traffic Light Controller)
+      - lib/practice/streams/        (q1 - Reactive Stream Even/Odd)
 ''');
   print('=' * 65);
   print('⚡ Quick Command Reference:');

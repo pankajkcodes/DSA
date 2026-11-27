@@ -1,44 +1,60 @@
 /*
-   First & Last Position in Sorted Array
+  Problem: Find First and Last Position of Element in Sorted Array (LeetCode 34)
+  Pattern: Binary Search (Lower Bound + Upper Bound)
+  Brute Force: O(n) time, O(1) space (linear scan)
+  Optimal:     O(log n) time, O(1) space (two binary searches)
+  Key Trick:   When nums[mid] == target, record answer and keep searching left (for first) or right (for last).
+*/
 
-   First and Last Occurrences in Array: https://takeuforward.org/arrays/first-and-last-occurrences-in-array
+/// Brute Force: Linear scan to track first and last matching index.
+List<int> firstAndLastBrute(List<int> nums, int target) {
+  int first = -1;
+  int last = -1;
 
-   Problem Statement: Given a sorted array arr of n integers and a target value k. Write a program to find the indices
-   of the first and the last occurrences of the target value. If the target is not found then return -1 as indices.
+  for (int i = 0; i < nums.length; i++) {
+    if (nums[i] == target) {
+      if (first == -1) first = i;
+      last = i;
+    }
+  }
 
-   Example 1:
-   Input Format: n = 8, arr[] = {2, 4, 6, 8, 8, 8, 11, 13}, k = 8
-   Result: 3 5
-   Explanation: The first occurrence of 8 is at index 3 and the last occurrence is at index 5.
+  return [first, last];
+}
 
-   Example 2:
-   Input Format: n = 8, arr[] = {2, 4, 6, 8, 8, 8, 11, 13}, k = 10
-   Result: -1 -1
-   Explanation: The target value is not present in the array. So, we have returned -1 as the indices of the first
-   and the last occurrence.
+/// Optimal: Two binary searches — one biased left for first, one biased right for last.
+List<int> firstAndLastOptimal(List<int> nums, int target) {
+  int findBound(bool findFirst) {
+    int left = 0;
+    int right = nums.length - 1;
+    int bound = -1;
 
- */
-
-void main() {
-  List<int> findFirstAndLast(List<int> arr, int target) {
-    int first = -1;
-    int last = -1;
-
-    for (int i = 0; i < arr.length; i++) {
-      if (arr[i] == target && first == -1) {
-        first = i;
-      } else if (arr[i] == target) {
-        last = i;
+    while (left <= right) {
+      final int mid = left + (right - left) ~/ 2;
+      if (nums[mid] == target) {
+        bound = mid;
+        if (findFirst) {
+          right = mid - 1;
+        } else {
+          left = mid + 1;
+        }
+      } else if (nums[mid] < target) {
+        left = mid + 1;
+      } else {
+        right = mid - 1;
       }
     }
 
-    return [first, last];
+    return bound;
   }
 
-  List<int> arr1 = [2, 4, 6, 8, 8, 8, 11, 13];
-  int k1 = 8; // Output:  3 5
-  List<int> arr2 = [2, 4, 6, 8, 8, 8, 11, 13];
-  int k2 = 10; // Output:  -1 -1
+  return [findBound(true), findBound(false)];
+}
 
-  print("Input: $arr2, k=$k2, Output: ${findFirstAndLast(arr2, k2)}");
+void main() {
+  final nums1 = [5, 7, 7, 8, 8, 8, 10];
+  final nums2 = [2, 4, 6, 8, 8, 8, 11, 13];
+
+  print('Brute   (target 8): ${firstAndLastBrute(nums2, 8)}');
+  print('Optimal (target 8): ${firstAndLastOptimal(nums1, 8)}');
+  print('Optimal (target 6): ${firstAndLastOptimal(nums1, 6)}');
 }

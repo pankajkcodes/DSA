@@ -1,93 +1,57 @@
 /*
+  Problem: Longest Substring Without Repeating Characters (LeetCode 3)
+  Pattern: Variable-Size Sliding Window + HashMap
+  Brute Force: O(n^3) time, O(n) space (check all substrings for uniqueness)
+  Optimal:     O(n) time, O(min(n, charset)) space (sliding window with lastSeen map)
+  Key Trick:   When a character repeats inside the current window, jump `left` to `lastSeen[char]! + 1`.
+*/
 
-    💬 Problem Statement (Real-Life)
-
-      You are building a typing analyzer for a chat app.
-      Given a string representing a user's message, return the length of the longest substring without
-      repeating characters.
-
-      A user is typing a message, and you want to detect:
-      What is the longest stretch of characters typed without repeating any character?
-
-      A user types a message: "abcabcbb"
-
-      You need to find:
-    👉 The longest continuous part of the message where no character repeats
-
-      🔍 Example Walkthrough -> Message: abcabcbb
-      Possible substrings without repeating characters:
-        "abc" ✅
-        "bca" ✅
-        "cab" ✅
-        "abc" ✅
-        "bb" ❌ (repeat)
-
-    👉 Longest length = 3
-
- */
-
-void main() {
-  /*
-  💡  How to Think (Step-by-Step Mental Model)
-
-  ❌ Brute Force Thinking (Bad but important)
-     Try all substrings
-     Check if each has unique characters
-    ⏱ Time: O(n³) → too slow
-
-   */
-
-  String message = "abcabcbb";
-
-  // Get Unique Substring
-  bool getUnique(String char) {
-    Set<String> seen = {};
-
-    for (int i = 0; i < char.length; i++) {
-      if (seen.contains(char[i])) {
-        return false;
-      }
-      seen.add(char[i]);
+/// Brute Force: Generate all substrings and check whether all characters are unique.
+int longestSubstringBrute(String s) {
+  bool allUnique(String str) {
+    final Set<String> seen = {};
+    for (int i = 0; i < str.length; i++) {
+      if (!seen.add(str[i])) return false;
     }
-
     return true;
   }
 
-  // getLongestUniqueSubstring
-  int getLongestUniqueSubstring(Set subStrings) {
-    // find longest substrings
-    int longestLength = 0;
-    String longestElement = '';
-    for (int k = 0; k < subStrings.length; k++) {
-      if (longestLength < subStrings.elementAt(k).length) {
-        longestLength = subStrings.elementAt(k).length;
-        longestElement = subStrings.elementAt(k);
+  int maxLength = 0;
+  for (int i = 0; i < s.length; i++) {
+    for (int j = i; j < s.length; j++) {
+      final String sub = s.substring(i, j + 1);
+      if (allUnique(sub) && sub.length > maxLength) {
+        maxLength = sub.length;
       }
     }
-
-    print("longestLength: ${longestLength}");
-    print("longestElement: ${longestElement}");
-
-    return longestLength;
   }
+  return maxLength;
+}
 
-  // Get All Substrings
-  void getAllSubstrings() {
-    Set subStrings = {};
-    for (int i = 0; i < message.length; i++) {
-      for (int j = i; j < message.length; j++) {
-        if (message.substring(i, j) != message.substring(i, j + 1)) {
-          if (getUnique(message.substring(i, j + 1))) {
-            subStrings.add(message.substring(i, j + 1));
-          }
-        }
-      }
+/// Optimal: Sliding window tracking the last seen index of each character.
+int longestSubstringOptimal(String s) {
+  final Map<String, int> lastSeen = {};
+  int maxLength = 0;
+  int left = 0;
+
+  for (int right = 0; right < s.length; right++) {
+    final String ch = s[right];
+    if (lastSeen.containsKey(ch) && lastSeen[ch]! >= left) {
+      left = lastSeen[ch]! + 1;
     }
-
-    getLongestUniqueSubstring(subStrings);
-    print("subStrings : $subStrings");
-    print("subStrings : ${subStrings.length}");
+    lastSeen[ch] = right;
+    final int windowLen = right - left + 1;
+    if (windowLen > maxLength) {
+      maxLength = windowLen;
+    }
   }
 
-  getAllSubstrings();
+  return maxLength;
+}
+
+void main() {
+  const message = 'abcabcbb';
+  print('Brute   ("$message"): ${longestSubstringBrute(message)}');
+  print('Optimal ("$message"): ${longestSubstringOptimal(message)}');
+  print('Optimal ("pwwkew")  : ${longestSubstringOptimal("pwwkew")}');
 }
